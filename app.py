@@ -15,6 +15,17 @@ def display_recipe(recipe):
     for ingredient in recipe["ingredients"]:
         print(f"- {ingredient['quantity']} {ingredient['unit']} {ingredient['name']}")
 
+def are_you_sure():
+    """This method will make sure the user is sure if they want to do a action"""
+    yes_or_no = input("Are you sure? (y/n) ")
+    if yes_or_no.lower() == "y":
+        return True
+    elif yes_or_no.lower() == "n":
+        return False
+    else:
+        print("Invalid Selection")
+        return False
+
 
 def list_recipes(recipes):
     """Display a numbered list of recipe names."""
@@ -74,6 +85,19 @@ def get_meal_to_add(recipes, meal_plan):
 
     return meal_plan 
 
+def clear_meal_plan(meal_plan):
+    """This method will clear out the entire meal plan"""
+    if are_you_sure():
+        meal_plan["Sunday"] = []
+        meal_plan["Monday"] = []
+        meal_plan["Tuesday"] = []
+        meal_plan["Wednesday"] = []
+        meal_plan["Thursday"] = []
+        meal_plan["Friday"] = []
+        meal_plan["Saturday"] = []
+
+    return meal_plan;
+
 def choose_recipe(recipes):
     """Prompt the user to select and view a recipe."""
     list_recipes(recipes)
@@ -109,7 +133,8 @@ def main():
         print("5. Sort recipes by time")
         print("6. View this week's meal plan")
         print("7. Add meal to meal plan")
-        print("8. Exit")
+        print("8. Clear out meal plan")
+        print("9. Exit")
 
         choice = input("\nChoose an option: ").strip()
 
@@ -131,10 +156,12 @@ def main():
         elif choice == "7":
             meal_plan = get_meal_to_add(recipes, meal_plan)
         elif choice == "8":
+            clear_meal_plan(meal_plan)
+        elif choice == "9":
             print("Goodbye!")
             break
         else:
-            print("Invalid option. Please choose 1-5.")
+            print("Invalid option. Please choose 1-9.")
 
 
 if __name__ == "__main__":
