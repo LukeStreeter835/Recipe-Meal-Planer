@@ -1,6 +1,6 @@
 """CPS 310 Recipe & Meal Planner starter application."""
 
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, sort_by_time, load_meal_plan, add_meal_to_plan
+from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, sort_by_time, load_meal_plan, add_meal_to_plan, save_meal_plan
 
 
 def display_recipe(recipe):
@@ -155,8 +155,10 @@ def main():
             show_meal_plan(meal_plan)
         elif choice == "7":
             meal_plan = get_meal_to_add(recipes, meal_plan)
+            save_meal_plan(meal_plan, config["meal_plan_file"])
         elif choice == "8":
             clear_meal_plan(meal_plan)
+            save_meal_plan(meal_plan, config["meal_plan_file"])
         elif choice == "9":
             print("Goodbye!")
             break

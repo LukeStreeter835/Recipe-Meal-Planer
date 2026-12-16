@@ -61,3 +61,7 @@ def add_meal_to_plan(meal_plan, meal, day):
         meal_plan["Saturday"].append(meal)
 
     return meal_plan
+
+def save_meal_plan(meal_plan, filename):
+    with open(filename, "w", encoding="utf-8") as file:
+        json.dump(meal_plan, file, indent=4)
