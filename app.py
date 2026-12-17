@@ -2,7 +2,7 @@
 
 from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, sort_by_time, load_meal_plan
 from recipe_utils import add_meal_to_plan, save_meal_plan, remove_a_meal,clear_meal_plan, load_grocery_list, add_item_to_grocery
-from recipe_utils import save_grocery_list
+from recipe_utils import save_grocery_list, remove_item_from_grocery
 
 
 def display_recipe(recipe):
@@ -199,6 +199,24 @@ def show_grocery_list(grocery_list):
     print("-------------------------------------------------------")
     print(f"Total Cost: ${total_cost:.2f}")
 
+def get_item_to_remove_grocery(grocery_list):
+    index = 1
+    for item in grocery_list:
+        print(f"{index}. Name: {item["name"]}, Price: ${item["price"]:.2f}, Qty:{item["qty"]}")
+        index += 1
+
+    input_choice = input("What item do you want to remove? ")
+    try:
+        if int(input_choice) <= len(grocery_list) and int(input_choice) > 0:
+            grocery_list, item = remove_item_from_grocery(grocery_list, int(input_choice))
+            print(f"{item["name"]} was removed.")
+        else:
+            print("Number entered was not in bounds of list")
+    except ValueError:
+        print("Input was not a number, selcet item by order on list")
+
+    return grocery_list
+
 def main():
     """Run the starter Recipe & Meal Planner."""
     config = load_config("config.json")
@@ -220,7 +238,8 @@ def main():
         print("9. Remove item from meal plan")
         print("10. Add item to grocery list")
         print("11. View grocery list")
-        print("12. Exit")
+        print("12. Remove item from grocery list")
+        print("13. Exit")
 
         choice = input("\nChoose an option: ").strip()
 
@@ -254,10 +273,13 @@ def main():
         elif choice == "11":
             show_grocery_list(grocery_list)
         elif choice == "12":
+            grocery_list = get_item_to_remove_grocery(grocery_list)
+            save_grocery_list(grocery_list, config["grocery_list_file"])
+        elif choice == "13":
             print("Goodbye!")
             break
         else:
-            print("Invalid option. Please choose 1-12.")
+            print("Invalid option. Please choose 1-13.")
 
 
 if __name__ == "__main__":

@@ -102,6 +102,12 @@ def add_item_to_grocery(grocery_list, item_name, item_price, item_qty):
 
     return grocery_list
 
+def remove_item_from_grocery(grocery_list, index):
+    """Will remove an item from the grocery list and return the new list and the removed item"""
+    index -= 1
+    item = grocery_list.pop(index)
+    return grocery_list, item
+
 def save_grocery_list(grocery_list, filename):
     """save the grocery list to the file"""
     with open(filename, "w", encoding="utf-8") as file:
