@@ -2,7 +2,9 @@
 
 import json
 
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, sort_by_time, load_meal_plan, add_meal_to_plan, clear_meal_plan, remove_a_meal
+from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, load_grocery_list
+from recipe_utils import sort_by_time, load_meal_plan, add_meal_to_plan, clear_meal_plan, remove_a_meal
+from recipe_utils import add_item_to_grocery, remove_item_from_grocery
 
 
 def test_search_by_name_finds_partial_match():
@@ -160,14 +162,15 @@ def test_sort_recipes_by_time():
 def test_load_meal_plan(tmp_path):
     #Arrange
     meal_plan_file = tmp_path / "meal_plan.json"
-    expected_result = {"Sunday": [],
-                        "Monday": [],
-                        "Tuesday":[],
-                        "Wednesday":[],
-                        "Thursday":[],
-                        "Friday":[],
-                        "Saturday":[]
-                }
+    expected_result = {
+        "Sunday": [],
+        "Monday": [],
+        "Tuesday":[],
+        "Wednesday":[],
+        "Thursday":[],
+        "Friday":[],
+        "Saturday":[]
+    }
 
     #Act
     meal_plan_file.write_text(json.dumps(expected_result))
@@ -294,3 +297,79 @@ def test_meal_plan_removal():
     #Asseert
     assert updated_plan == expected_plan
     assert removed_meal == expected_meal
+
+def test_load_grocery_list(tmp_path):
+    #Arrange
+    grocery_file = tmp_path / "grocery.json"
+    grocery_file.write_text(
+        json.dumps([
+            {
+                "name": "Steak",
+                "price": 12.50,
+                "qty": 4,
+            }
+        ]),
+        encoding="utf-8",
+    )
+
+    expected_list = [
+        {
+            "name": "Steak",
+            "price": 12.50,
+            "qty": 4
+        }
+    ]
+
+    #Act
+    input_list = load_grocery_list(grocery_file)
+
+    #Assert
+    assert input_list == expected_list
+
+def test_add_grocery_item():
+    #Arrange 
+    grocery_list = [
+
+    ]
+    input_name = "Steak"
+    input_price = 12.50
+    input_qty = 4
+    expected_list = [
+        {
+            "name": "Steak",
+            "price": 12.50,
+            "qty": 4
+        }
+    ]
+
+    #Act
+    grocery_list = add_item_to_grocery(grocery_list, input_name, input_price, input_qty)
+
+    #Assert
+    assert grocery_list == expected_list
+
+def test_remove_item():
+    #Arrange
+    grocery_list = [
+        {
+            "name": "Steak",
+            "price": 12.50,
+            "qty": 4
+        }
+    ]
+    index = 1
+    expected_list = [
+
+    ]
+    expected_item = {
+            "name": "Steak",
+            "price": 12.50,
+            "qty": 4
+        }
+
+    #Act
+    grocery_list, item = remove_item_from_grocery(grocery_list, index)
+
+    #Assert
+    assert grocery_list == expected_list
+    assert item == expected_item

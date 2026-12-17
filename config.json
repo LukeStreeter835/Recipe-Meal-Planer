@@ -2,5 +2,6 @@
   "app_title": "Recipe & Meal Planner",
   "recipe_file": "recipes.json",
   "meal_plan_file": "meal_plan.json",
+  "grocery_list_file": "grocery.json",
   "default_servings": 4
 }

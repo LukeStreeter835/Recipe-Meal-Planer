@@ -19,6 +19,11 @@ def load_meal_plan(filename):
     with open(filename, encoding="utf-8") as file:
         return json.load(file) 
 
+def load_grocery_list(filename):
+    """Loads all the items in the grocery list JSON file"""
+    with open(filename, encoding="utf-8") as file:
+        return json.load(file)
+
 def search_by_name(recipes, search_term):
     """Return recipes whose names contain the search term."""
     search_term = search_term.lower()
@@ -84,4 +89,26 @@ def clear_meal_plan(meal_plan):
     meal_plan["Friday"] = []
     meal_plan["Saturday"] = []
 
-    return meal_plan;
+    return meal_plan
+
+def add_item_to_grocery(grocery_list, item_name, item_price, item_qty):
+    """This function will take the items name, price, and quantity and add it that item to the grocery list"""
+    item = {
+        "name": item_name,
+        "price": item_price,
+        "qty": item_qty
+    }
+    grocery_list.append(item)
+
+    return grocery_list
+
+def remove_item_from_grocery(grocery_list, index):
+    """Will remove an item from the grocery list and return the new list and the removed item"""
+    index -= 1
+    item = grocery_list.pop(index)
+    return grocery_list, item
+
+def save_grocery_list(grocery_list, filename):
+    """save the grocery list to the file"""
+    with open(filename, "w", encoding="utf-8") as file:
+        json.dump(grocery_list, file, indent=4)
