@@ -73,3 +73,15 @@ def remove_a_meal(meal_plan, index, day):
     meal = meal_plan[day].pop(index)
 
     return meal_plan, meal
+
+def clear_meal_plan(meal_plan):
+    """This method will clear out the entire meal plan"""
+    meal_plan["Sunday"] = []
+    meal_plan["Monday"] = []
+    meal_plan["Tuesday"] = []
+    meal_plan["Wednesday"] = []
+    meal_plan["Thursday"] = []
+    meal_plan["Friday"] = []
+    meal_plan["Saturday"] = []
+
+    return meal_plan;

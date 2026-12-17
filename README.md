@@ -12,8 +12,11 @@ The application currently supports:
 - viewing recipe details
 - loading basic configuration from `config.json`
 - loading meal plan data from meal_plan JSON
-- adding but not preserving meal to plan
+- adding meal to plan
+- preserving meal to plan
 - view current meal plan
+- clear out meal plan
+- Remove an item out of meal plan
 - sort and display recipes based on how long it takes to prep and cook them
 
 This is intentionally a **starter project**, not a finished application.

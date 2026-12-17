@@ -2,7 +2,7 @@
 
 import json
 
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, sort_by_time, load_meal_plan, add_meal_to_plan
+from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, sort_by_time, load_meal_plan, add_meal_to_plan, clear_meal_plan, remove_a_meal
 
 
 def test_search_by_name_finds_partial_match():
@@ -216,3 +216,81 @@ def test_add_meal_plan():
 
     #Assert
     assert meal_plan == expected_plan
+
+def test_clear_meal_plan():
+    """Test to see if the clear functionality works"""
+    #Arrange
+    input_plan = {
+        "Sunday": [],
+        "Monday": [],
+        "Tuesday":[],
+        "Wednesday":[],
+        "Thursday":[{
+                "name": "Test Recipe 3",
+                "category": "Dinner",
+                "servings": 1,
+                "prep_time": 15,
+                "cook_time": 20, 
+                "ingredients": [],
+            }],
+        "Friday":[],
+        "Saturday":[]
+    }
+    expected_plan = {
+        "Sunday": [],
+        "Monday": [],
+        "Tuesday":[],
+        "Wednesday":[],
+        "Thursday":[],
+        "Friday":[],
+        "Saturday":[]
+    }
+
+    #Act
+    updated_plan = clear_meal_plan(input_plan)
+
+    #Assert
+    assert updated_plan == expected_plan
+
+def test_meal_plan_removal():
+    #Arrange
+    input_plan = {
+        "Sunday": [],
+        "Monday": [],
+        "Tuesday":[],
+        "Wednesday":[],
+        "Thursday":[{
+            "name": "Test Recipe 3",
+            "category": "Dinner",
+            "servings": 1,
+            "prep_time": 15,
+            "cook_time": 20, 
+            "ingredients": [],
+            }],
+        "Friday":[],
+        "Saturday":[]
+    }
+    expected_plan = {
+        "Sunday": [],
+        "Monday": [],
+        "Tuesday":[],
+        "Wednesday":[],
+        "Thursday":[],
+        "Friday":[],
+        "Saturday":[]
+    }
+    expected_meal = {
+            "name": "Test Recipe 3",
+            "category": "Dinner",
+            "servings": 1,
+            "prep_time": 15,
+            "cook_time": 20, 
+            "ingredients": [],
+        }
+
+    #Act
+    updated_plan, removed_meal = remove_a_meal(input_plan, 1, "Thursday")
+
+    #Asseert
+    assert updated_plan == expected_plan
+    assert removed_meal == expected_meal

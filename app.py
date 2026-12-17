@@ -1,6 +1,6 @@
 """CPS 310 Recipe & Meal Planner starter application."""
 
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, sort_by_time, load_meal_plan, add_meal_to_plan, save_meal_plan, remove_a_meal
+from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, sort_by_time, load_meal_plan, add_meal_to_plan, save_meal_plan, remove_a_meal,clear_meal_plan
 
 
 def display_recipe(recipe):
@@ -94,16 +94,10 @@ def get_meal_to_add(recipes, meal_plan):
 
     return meal_plan 
 
-def clear_meal_plan(meal_plan):
+def confirm_clear(meal_plan):
     """This method will clear out the entire meal plan"""
     if are_you_sure():
-        meal_plan["Sunday"] = []
-        meal_plan["Monday"] = []
-        meal_plan["Tuesday"] = []
-        meal_plan["Wednesday"] = []
-        meal_plan["Thursday"] = []
-        meal_plan["Friday"] = []
-        meal_plan["Saturday"] = []
+        meal_plan = clear_meal_plan(meal_plan)
 
     return meal_plan;
 
