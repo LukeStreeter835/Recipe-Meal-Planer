@@ -1,6 +1,6 @@
 """CPS 310 Recipe & Meal Planner starter application."""
 
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, sort_by_time, load_meal_plan, add_meal_to_plan, save_meal_plan
+from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, sort_by_time, load_meal_plan, add_meal_to_plan, save_meal_plan, remove_a_meal
 
 
 def display_recipe(recipe):
@@ -62,6 +62,15 @@ def show_meal_plan(meal_plan):
             #display_recipe(meal)
             print(f"{meal["name"]}")
 
+def show_meal_plan_day(meal_plan, day):
+    """displays all the meals in a day's plan"""
+
+    print(f"Meals for {day}:")
+    index = 1
+    for meal in meal_plan[day]:
+        print(f"{index}. {meal["name"]}")
+        index += 1
+
 def get_meal_to_add(recipes, meal_plan):
     """Add a meal from list into a day in meal plan"""
 
@@ -98,6 +107,51 @@ def clear_meal_plan(meal_plan):
 
     return meal_plan;
 
+def get_item_to_remove(meal_plan):
+    """This will get the proper data needed to remove an item from the meal plan"""
+    show_meal_plan(meal_plan)
+    day = input("What day do you want to remove a meal? ")
+
+    if day.lower() == "sunday":
+        day = "Sunday"
+        show_meal_plan_day(meal_plan, "Sunday")
+    elif day.lower() == "monday":
+        day = "Monday"
+        show_meal_plan_day(meal_plan, "Monday")
+    elif day.lower() == "tuesday":
+        day = "Tuesday"
+        show_meal_plan_day(meal_plan, "Tuesday")
+    elif day.lower() == "wednesday":
+        day = "Wednesday"
+        show_meal_plan_day(meal_plan, "Wednesday")
+    elif day.lower() == "thursday":
+        day = "Thursday"
+        show_meal_plan_day(meal_plan, "Thursday")
+    elif day.lower() == "friday":
+        day = "Friday"
+        show_meal_plan_day(meal_plan, "Friday")
+    elif day.lower() == "saturday":
+        day = "Saturday"
+        show_meal_plan_day(meal_plan, "Saturday")
+    else:
+        print("No day selected")
+        return meal_plan
+
+    index = input("What item would you like to remove? ")
+
+    try:
+        if int(index) <= len(meal_plan[day]):
+            meal_plan, meal = remove_a_meal(meal_plan, int(index), day)
+            print(f"{meal["name"]} was succsesfully removed from {day}")
+        else:
+            print("Index entered was out of bounds. ")
+    except ValueError:
+        print("value entered was not a number.")
+    
+    return meal_plan
+
+
+        
 def choose_recipe(recipes):
     """Prompt the user to select and view a recipe."""
     list_recipes(recipes)
@@ -134,7 +188,8 @@ def main():
         print("6. View this week's meal plan")
         print("7. Add meal to meal plan")
         print("8. Clear out meal plan")
-        print("9. Exit")
+        print("9. Remove Item from meal plan")
+        print("10. Exit")
 
         choice = input("\nChoose an option: ").strip()
 
@@ -160,6 +215,9 @@ def main():
             clear_meal_plan(meal_plan)
             save_meal_plan(meal_plan, config["meal_plan_file"])
         elif choice == "9":
+            meal_plan = get_item_to_remove(meal_plan)
+            save_meal_plan(meal_plan, config["meal_plan_file"])
+        elif choice == "10":
             print("Goodbye!")
             break
         else:

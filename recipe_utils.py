@@ -63,5 +63,13 @@ def add_meal_to_plan(meal_plan, meal, day):
     return meal_plan
 
 def save_meal_plan(meal_plan, filename):
+    """save the meal plan to the file"""
     with open(filename, "w", encoding="utf-8") as file:
         json.dump(meal_plan, file, indent=4)
+
+def remove_a_meal(meal_plan, index, day):
+    """This remove a specific item from the meal plan"""
+    index = index - 1
+    meal = meal_plan[day].pop(index)
+
+    return meal_plan, meal
