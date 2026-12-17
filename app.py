@@ -2,6 +2,7 @@
 
 from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, sort_by_time, load_meal_plan
 from recipe_utils import add_meal_to_plan, save_meal_plan, remove_a_meal,clear_meal_plan, load_grocery_list, add_item_to_grocery
+from recipe_utils import save_grocery_list
 
 
 def display_recipe(recipe):
@@ -236,6 +237,7 @@ def main():
             save_meal_plan(meal_plan, config["meal_plan_file"])
         elif choice == "10": 
             grocery_list = get_item_to_add(grocery_list)
+            save_grocery_list(grocery_list, config["grocery_list_file"])
         elif choice == "11":
             print("Goodbye!")
             break

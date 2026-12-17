@@ -101,3 +101,8 @@ def add_item_to_grocery(grocery_list, item_name, item_price, item_qty):
     grocery_list.append(item)
 
     return grocery_list
+
+def save_grocery_list(grocery_list, filename):
+    """save the grocery list to the file"""
+    with open(filename, "w", encoding="utf-8") as file:
+        json.dump(grocery_list, file, indent=4)
