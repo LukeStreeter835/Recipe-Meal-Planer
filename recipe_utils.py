@@ -17,7 +17,7 @@ def load_recipes(filename):
 def load_meal_plan(filename):
     """Load the users weekly meal plan from JSON file"""
     with open(filename, encoding="utf-8") as file:
-        return json.load(file)
+        return json.load(file) 
 
 def search_by_name(recipes, search_term):
     """Return recipes whose names contain the search term."""
@@ -42,3 +42,46 @@ def sort_by_time(recipes):
     """Returns a new list of the recipies with shortest cook/prep time being first"""
     time_sort_recipies = sorted(recipes, key=lambda recipe: recipe["prep_time"] + recipe["cook_time"])
     return time_sort_recipies
+
+def add_meal_to_plan(meal_plan, meal, day):
+    """Adds a meal to a day in meal plan"""
+    if day == "1":
+        meal_plan["Sunday"].append(meal)
+    elif day == "2":
+        meal_plan["Monday"].append(meal)
+    elif day == "3":
+        meal_plan["Tuesday"].append(meal)
+    elif day == "4":
+        meal_plan["Wednesday"].append(meal)
+    elif day == "5":
+        meal_plan["Thursday"].append(meal)
+    elif day == "6":
+        meal_plan["Friday"].append(meal)
+    elif day == "7":
+        meal_plan["Saturday"].append(meal)
+
+    return meal_plan
+
+def save_meal_plan(meal_plan, filename):
+    """save the meal plan to the file"""
+    with open(filename, "w", encoding="utf-8") as file:
+        json.dump(meal_plan, file, indent=4)
+
+def remove_a_meal(meal_plan, index, day):
+    """This remove a specific item from the meal plan"""
+    index = index - 1
+    meal = meal_plan[day].pop(index)
+
+    return meal_plan, meal
+
+def clear_meal_plan(meal_plan):
+    """This method will clear out the entire meal plan"""
+    meal_plan["Sunday"] = []
+    meal_plan["Monday"] = []
+    meal_plan["Tuesday"] = []
+    meal_plan["Wednesday"] = []
+    meal_plan["Thursday"] = []
+    meal_plan["Friday"] = []
+    meal_plan["Saturday"] = []
+
+    return meal_plan;
