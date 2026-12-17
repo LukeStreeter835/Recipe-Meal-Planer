@@ -187,6 +187,18 @@ def get_item_to_add(grocery_list):
     print("Item add succsesfully! ")
     return grocery_list
 
+def show_grocery_list(grocery_list):
+    print("Grocery List: ")
+    total_cost = 0
+    index = 1
+    for item in grocery_list:
+        print(f"\t{index}. Name: {item["name"]}, Price: ${item["price"]:.2f}, Qty:{item["qty"]}")
+        index += 1
+        total_cost += (item["price"] * item["qty"])
+
+    print("-------------------------------------------------------")
+    print(f"Total Cost: ${total_cost:.2f}")
+
 def main():
     """Run the starter Recipe & Meal Planner."""
     config = load_config("config.json")
@@ -207,7 +219,8 @@ def main():
         print("8. Clear out meal plan")
         print("9. Remove item from meal plan")
         print("10. Add item to grocery list")
-        print("11. Exit")
+        print("11. View grocery list")
+        print("12. Exit")
 
         choice = input("\nChoose an option: ").strip()
 
@@ -239,10 +252,12 @@ def main():
             grocery_list = get_item_to_add(grocery_list)
             save_grocery_list(grocery_list, config["grocery_list_file"])
         elif choice == "11":
+            show_grocery_list(grocery_list)
+        elif choice == "12":
             print("Goodbye!")
             break
         else:
-            print("Invalid option. Please choose 1-11.")
+            print("Invalid option. Please choose 1-12.")
 
 
 if __name__ == "__main__":
